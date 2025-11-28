@@ -1,0 +1,14 @@
+import express from "express";
+import productRoutes from "./routes/productRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import logger from "./middleware/logger.js";
+import notFound from "./middleware/404handler.js";
+import errorHandler from "./middleware/errorHandler.js";
+const app = express();
+app.use(express.json());
+app.use(logger);
+app.use("/api/products", productRoutes);
+app.use("/api/users", userRoutes);
+app.use(notFound);
+app.use(errorHandler);
+export default app;
